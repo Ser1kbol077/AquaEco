@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f9fe">
+  <meta name="description" content="Күні бойы ішкен суыңызды белгілеп, күндік мақсатыңыздың орындалуын қадағалаңыз.">
+  <title>AquaEco — Су күнделігі</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="insights.css">
+  <link rel="stylesheet" href="awards.css">
+  <link rel="stylesheet" href="reminder.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="aqua.css">
+  <script defer src="i18n.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="insights.js"></script>
+  <script defer src="awards.js"></script>
+  <script defer src="reminder.js"></script>
+  <script defer src="game.js"></script>
+  <script defer src="rewards.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 7.7-6.4a2 2 0 0 1 2.6 0L21 10v9a2 2 0 0 1-2 2h-5v-6a2 2 0 0 0-4 0v6H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-7" stroke-width="2.6"/></symbol>
+    <symbol id="gear" viewBox="0 0 24 24"><path d="M9.7 3a1.2 1.2 0 0 1 1.2-1h2.2a1.2 1.2 0 0 1 1.2 1l.4 1.5 2.7 1.6 1.5-.5a1.2 1.2 0 0 1 1.5.5l1.1 2a1.2 1.2 0 0 1-.3 1.5l-1.1 1.1v2.6l1.1 1.1a1.2 1.2 0 0 1 .3 1.5l-1.1 2a1.2 1.2 0 0 1-1.5.5l-1.5-.5-2.7 1.6-.4 1.5a1.2 1.2 0 0 1-1.2 1h-2.2a1.2 1.2 0 0 1-1.2-1l-.4-1.5-2.7-1.6-1.5.5a1.2 1.2 0 0 1-1.5-.5l-1.1-2a1.2 1.2 0 0 1 .3-1.5l1.1-1.1v-2.6L2.8 9.6a1.2 1.2 0 0 1-.3-1.5l1.1-2a1.2 1.2 0 0 1 1.5-.5l1.5.5 2.7-1.6z"/><circle cx="12" cy="12" r="3.55"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-13.5 4h.2m4.1 0h.2m4.2 0h.2m-8.9 3.5h.2m4.1 0h.2"/></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="m15 5 4 4M3 21l4.7-1L20.4 7.3a2.8 2.8 0 0 0-4-4L3.9 16Z"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.8"/><circle cx="12" cy="12" r="5.7"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="droplet" viewBox="0 0 24 24"><path d="M12 2c-.9 2.2-7.5 7.9-7.5 12.3a7.5 7.5 0 1 0 15 0C19.5 9.9 12.9 4.2 12 2Z"/><path d="M8 14.3c0 1.9 1.5 3.6 3.2 3.9"/></symbol>
+    <symbol id="log" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2.1"/></symbol>
+    <symbol id="delete" viewBox="0 0 24 24"><path d="M3 6h18m-12 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5.3 6l.9 13a2 2 0 0 0 2 2h7.6a2 2 0 0 0 2-2l.9-13M10 10v7m4-7v7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M20.5 10a8.6 8.6 0 0 0-15-3l-2 2.5M3.5 4v5.5H9M3.5 14a8.6 8.6 0 0 0 15 3l2-2.5m0 5.5v-5.5H15"/></symbol>
+    <symbol id="done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.8 12.1 2.9 2.8 5.7-6"/></symbol>
+    <defs>
+      <linearGradient id="glass"><stop stop-color="#b0e4ff"/><stop offset=".21" stop-color="#f4fcff"/><stop offset=".6" stop-color="#e4f8ff"/><stop offset="1" stop-color="#90d6ff"/></linearGradient>
+      <linearGradient id="water" x1=".25" y1="0" x2=".74" y2="1"><stop stop-color="#68e2ff"/><stop offset=".5" stop-color="#35c2ff"/><stop offset="1" stop-color="#1789ff"/></linearGradient>
+      <linearGradient id="cap"><stop stop-color="#0c83f9"/><stop offset=".25" stop-color="#40bdff"/><stop offset="1" stop-color="#086dec"/></linearGradient>
+      <radialGradient id="bulb" cx=".34" cy=".27" r=".8"><stop stop-color="#fff8a3"/><stop offset=".55" stop-color="#ffdc4e"/><stop offset="1" stop-color="#ffad22"/></radialGradient>
+    </defs>
+    <symbol id="smallglass" viewBox="0 0 72 72">
+      <ellipse cx="36" cy="63" rx="19" ry="3" fill="#d7edff"/>
+      <path d="m16 23 4.5 35c.7 6.6 30.3 6.6 31 0L56 23Z" fill="url(#glass)" stroke="#6bbaf9" stroke-width="1.5"/>
+      <ellipse cx="36" cy="23" rx="20" ry="4" fill="#f7fdff" stroke="#6bbaf9" stroke-width="1.6"/>
+      <path d="M20 40c11 5 18-5 32 0l-2.5 17c-.6 4-26.5 4-27 0Z" fill="url(#water)"/>
+      <path d="M20 40c6-7 20 2 32 0-11 7-20 1-32 0Z" fill="#88eaff"/>
+      <path d="m23 30 2.7 23" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+      <g fill="#fff" opacity=".76"><circle cx="44" cy="49" r="1.75"/><circle cx="39" cy="53" r=".9"/></g>
+    </symbol>
+    <symbol id="largeglass" viewBox="0 0 72 72">
+      <ellipse cx="36" cy="63" rx="20" ry="3" fill="#d7edff"/>
+      <path d="m14 14 5.5 44c.8 6.6 32.2 6.6 33 0L58 14Z" fill="url(#glass)" stroke="#6bbaf9" stroke-width="1.5"/>
+      <ellipse cx="36" cy="14" rx="22" ry="4.1" fill="#f7fdff" stroke="#6bbaf9" stroke-width="1.6"/>
+      <path d="M17.7 27c14 5 22-6 36.6 0l-3.9 30c-1 4-27.7 4-28.8 0Z" fill="url(#water)"/>
+      <path d="M17.7 27c10-7.2 24 3.7 36.6 0-7 7-24 4-36.6 0Z" fill="#8defff"/>
+      <path d="m22 21 3.8 32" stroke="white" stroke-width="3.3" stroke-linecap="round" opacity=".88"/>
+      <g fill="white" opacity=".8"><circle cx="43.5" cy="43" r="2.25"/><circle cx="40" cy="35.5" r="1.2"/><circle cx="35" cy="49" r="1.4"/></g>
+    </symbol>
+    <symbol id="bottle" viewBox="0 0 72 72">
+      <ellipse cx="36" cy="64" rx="17" ry="2.8" fill="#d7edff"/>
+      <path d="M28.5 11v5.5c0 3-7.5 5-7.5 12V34q0 1.6 1.8 3Q21 38.5 21 40v4q0 1.6 1.8 3Q21 48.5 21 50v8a5 5 0 0 0 5 5h20a5 5 0 0 0 5-5v-8q0-1.6-1.8-3 1.8-1.4 1.8-3v-4q0-1.5-1.8-3 1.8-1.4 1.8-3v-5.5c0-7-7.5-9-7.5-12V11Z" fill="url(#glass)" stroke="#61b6fa" stroke-width="1.4"/>
+      <path d="M23 29q7 3 13 0t13 0v5q0 2-2 3 2 1 2 3v4q0 2-2 3 2 1 2 3v8q0 3-3 3H26q-3 0-3-3v-8q0-2 2-3-2-1-2-3v-4q0-2 2-3-2-1-2-3Z" fill="url(#water)"/>
+      <path d="M23 29c4-5 16 2 26 0-5 4-16 3-26 0Z" fill="#9ff6ff"/>
+      <path d="M24 37h24m-24 10h24" stroke="#099cf2" stroke-width="1.2"/><path d="M24 38.6h24m-24 10h24" stroke="#c0f6ff" stroke-width="1.4"/>
+      <path d="M30 22q-4 2-4 7v5m0 7v3m0 8v5" stroke="white" opacity=".8" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+      <rect x="26.2" y="5" width="19.6" height="9" rx="2.7" fill="url(#cap)"/>
+      <path d="M29.5 7v5m3-5v5m3-5v5m3-5v5m3-5v5" stroke="#0761d9" opacity=".36" stroke-width="1.3"/><rect x="26" y="14" width="20" height="2.6" rx="1.3" fill="#157be9"/>
+    </symbol>
+    <symbol id="lamp" viewBox="0 0 76 76">
+      <g transform="rotate(-12 38 38)">
+        <path stroke="#f9b12c" stroke-width="3.5" stroke-linecap="round" d="M38 4v5M15 13l4 4M6 35h6m52 0h6m-13-18 4-4M14 53l4-3m40 0 4 3"/>
+        <path d="M29 57c0-9-11-10-11-24a20 20 0 0 1 40 0c0 13-11 15-11 24Z" fill="url(#bulb)"/>
+        <path d="M25 31c0-5 4-9 8-10" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        <path d="m35 56-1-14c-5 0-7-7-2-7s4 7 6 7 1-7 6-7 3 7-2 7l-1 14" stroke="#fff5b0" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <rect x="33" y="62" width="10" height="7" rx="3.5" fill="#5a6c84"/><rect x="29" y="54" width="18" height="11" rx="4" fill="#8da8c9"/>
+        <path d="M30 58h16" stroke="#dae7f7" stroke-linecap="round" stroke-width="2"/>
+      </g>
+    </symbol>
+
+    <symbol id="controller" viewBox="0 0 24 24">
+      <path d="M7.5 5.5h9c3 0 4.2 2.1 4.8 5l1 5.4c.5 3.1-2.3 4.8-4.6 2.7l-3-3H9.3l-3 3c-2.3 2.1-5.1.4-4.6-2.7l1-5.4c.6-2.9 1.8-5 4.8-5Z"/>
+      <path d="M6 10.8h4m-2-2v4m7.5-1h.1m2-2.2h.1"/>
+    </symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="present" viewBox="0 0 24 24">
+      <rect x="2" y="8" width="20" height="4.5" rx="1.5"/><path d="M4 13v6.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V13M12 8v13M12 8c-1-8.7-9.3-5.8-6.1-1.2C7.2 8.5 12 8 12 8Zm0 0c1-8.7 9.3-5.8 6.1-1.2C16.8 8.5 12 8 12 8Z"/>
+    </symbol>
+    <symbol id="token" viewBox="0 0 32 32">
+      <circle cx="16" cy="17" r="14.6" fill="#db790b"/><circle cx="16" cy="15.5" r="14.6" fill="#ffce39"/>
+      <circle cx="16" cy="15.5" r="11.5" stroke="#ffea8b" stroke-width="1.5" fill="#ffa614"/>
+      <path fill="#fff6b3" d="m16 6.7 2.8 5.9 6.1.7-4.5 4.4 1.1 6-5.5-2.9-5.5 2.9 1.1-6-4.5-4.4 6.1-.7Z"/>
+    </symbol>
+    <symbol id="padlock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="sprout" viewBox="0 0 96 96">
+      <ellipse cx="48" cy="78" rx="38" ry="9" fill="#67cdbd" opacity=".35"/>
+      <path d="M20 71q27-30 56 0" fill="#207e65"/>
+      <path d="M47 68c4-36 15-29 22-42M48 57C38 44 39 46 28 41" fill="none" stroke="#148957" stroke-linecap="round" stroke-width="5"/>
+      <path d="M51 49Q46 18 86 14 86 48 51 49Z" fill="#3cc078"/><path d="M52 49q22 2 31-24L51 48Z" fill="#109f6f"/>
+      <path d="M45 54Q46 28 14 29q-1 26 31 25Z" fill="#91db45"/><path d="M44 53 17 35q5 22 27 18Z" fill="#52bd4b"/>
+      <path d="M12 63q22 9 72 0c-10 21-55 24-72 0Z" fill="#159ed3"/><path d="M11 63q12-5 23 0t21 0 29 0" fill="none" stroke="#42d5ef" stroke-width="6" stroke-linecap="round"/>
+      <path d="M36 5c-2 6-9 10-9 16a9 9 0 0 0 18 0c0-5-6-10-9-16" fill="#1cb8ff"/><path d="m31 20 3-5" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M77 44v9m-4.5-4.5h9M9 18h8m-4-4v8" stroke="#ffaf23" stroke-linecap="round" stroke-width="3"/>
+    </symbol>
+    <symbol id="origamiBoat" viewBox="0 0 160 164">
+      <g class="ripple"><path fill="#efffff" opacity=".7" d="m8 120 116-4 34 4-63 3Z"/><path d="M20 127h114m-92 6h58m-28 6h42m-54 6h13" stroke="#f9ffff" stroke-width="2" opacity=".65"/><path d="M26 126h97l-19 4-15 1 15 4-39 7-28-6 26-4Z" fill="#db879b" opacity=".67"/></g>
+      <g class="ship">
+        <path fill="#fa325e" d="m6 68 72 13 77-16-22 21-51 31Z"/>
+        <path fill="#fce4d2" d="m32 91 48-71 49 69-48 27Z"/><path fill="#fffaf2" d="m80 20 1 96 46-25Z"/>
+        <path fill="#fb7983" d="m6 68 74 34 76-37-29 52H34Z"/><path fill="#f34068" d="m80 102 76-37-29 52H34Z"/>
+        <path d="m6 68 74 34 76-37" fill="none" stroke="#ffe0bf" stroke-width="2"/><path d="M34 117h93" stroke="#af305d" stroke-width="3"/>
+      </g>
+    </symbol>
+    <symbol id="swanBoat" viewBox="0 0 160 164">
+      <g class="ripple">
+        <ellipse cx="77" cy="120" rx="73" ry="4" fill="#d6ffff" opacity=".65"/>
+        <path d="M15 126h118m-106 7h53m12 1h33m-68 5h40m-20 6h30" stroke="#f9ffff" stroke-width="2.3" opacity=".8"/>
+        <path d="M29 125h89l-24 6 14 3-31 7-29-5 14-2Z" fill="#fff" opacity=".55"/>
+      </g>
+      <g class="ship">
+        <path d="M10 72q20 8 48 3 29-3 40 12c0-14-10-19-12-34-6-36 41-52 52-21 4 10-4 16-12 15-14-2-14-17-23-5-9 16 26 31 24 52q-1 18-24 24H50Q25 110 10 72Z" fill="#faffff" stroke="#d2e5f2" stroke-width="2"/>
+        <path fill="#ccdef6" d="M113 24C67 57 151 97 99 117l-41 1c-23-9-31-19-34-33l53 5q41 28 22-19c-7-22-12-32 14-47Z"/>
+        <path d="M20 46q16 13 40 15c22 2 46 22 36 39-12 18-64 3-76-54Z" fill="#fff"/>
+        <path d="M30 68q20 21 45 20M41 86q16 11 30 11" stroke="#d7e8fa" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path fill="#ff922e" d="m136 34 17 15-22-4Z"/><path d="m135 33 3 3-4 9-6-1Z" fill="#152e51"/>
+        <circle cx="126" cy="33" r="3.2" fill="#142853"/>
+      </g>
+    </symbol>
+    <symbol id="sailBoat" viewBox="0 0 160 164">
+                  <defs>
+                    <linearGradient id="canvas" x2="1" y2=".45"><stop stop-color="#ffd78c"/><stop offset=".4" stop-color="#fff2c8"/><stop offset=".78" stop-color="#fffcef"/><stop offset="1" stop-color="#ffc16b"/></linearGradient>
+                    <linearGradient id="sunsetSail" x2=".9" y2=".1"><stop stop-color="#aa2f24"/><stop offset=".4" stop-color="#ec4927"/><stop offset=".93" stop-color="#ff9e36"/><stop offset="1" stop-color="#ffe49a"/></linearGradient>
+                  </defs>
+                  <g class="ripple">
+                    <path d="M0 120q92-6 157 0l-32 1-44 4-30-2Z" fill="#b5faff" opacity=".78"/>
+                    <path d="M15 124h119m-91 4h47m17 1h21m-108 4h34m23 2h39m-64 6h28m-43 6h16" stroke="#ceffff" stroke-linecap="round" fill="none" opacity=".9" stroke-width="1.5"/>
+                    <path d="M43 124h83l-25 3H67l-11 3h45l-9 3H52l20 3-22 3h29l-16 3h22l-18 4h13l-12 10Z" fill="#062d4b" opacity=".46"/>
+                    <path d="M55 130h22l-5 3H53l3 2H39l26 2-14 4h23l-18 3 11 2-6 3 8 5Z" fill="#fff4d7" opacity=".7"/>
+                    <path d="M87 130h18l10 2-22 2 13 3-21 2 14 2-8 2-5 8-4-14Z" fill="#ff7832" opacity=".74"/>
+                  </g>
+                  <g class="ship">
+                    <path d="M77 4v108M28 98h49" stroke="#1b3851" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M76 6q-16-4-32 5l19-1 13 4Z" fill="#ff5d37"/>
+                    <path d="M76 17Q52 42 23 94l50 1Z" fill="url(#canvas)"/>
+                    <path d="M75 18Q45 67 45 92l-22 2q20-44 52-76Z" fill="#fffbe7"/>
+                    <path d="m42 62 31 1M31 82l41 1m-18-39 20 1" stroke="#dfaf77" fill="none" opacity=".54"/>
+                    <path d="M80 20q34 26 47 80l-47-4Z" fill="url(#sunsetSail)"/>
+                    <path d="M83 27q27 40 28 69l-12-.7Q97 61 83 27Z" fill="#ffce67" opacity=".54"/>
+                    <path d="M79 15l55 91m-58-94-56 93m9-8v8" stroke="#432f31" stroke-width="1.15"/>
+                    <path d="M53 109l8-9h31l12 9" fill="#fff3bc"/><path d="M65 102h11v4H61Zm15 0h10l5 4H80Z" fill="#203c54"/>
+                    <path d="m18 104 69 4 56-5-21 16-87 1Z" fill="#112e47"/>
+                    <path d="M16 103q72 6 128-1l-6 5q-66 6-117 1Z" fill="#fff2c8"/>
+                    <path d="M27 112q62 4 106-2l-4 3q-37 6-100 2Z" fill="#b6532a"/>
+                    <path d="m6 121 31-3 68 2 47-4-18 4-64 2Z" fill="#e1fbff"/>
+                  </g>
+                </symbol>
+    <symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12v5c0 4.4-2.8 7-6 7s-6-2.6-6-7zM6 5H2c0 4 1 6 5 6m11-6h4c0 4-1 6-5 6m-5 4v3m-4 3h8m-6-1 2-2 2 2"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M18.5 10c0-3.6-2.5-6.5-6.5-6.5S5.5 6.4 5.5 10c0 5-2.5 5-2.5 6.8A1.2 1.2 0 0 0 4.2 18h15.6a1.2 1.2 0 0 0 1.2-1.2c0-1.8-2.5-1.8-2.5-6.8ZM12 2v1.5M10 21c1.1 1.3 2.9 1.3 4 0"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6V21C9 18 5 18.3 2 19V4c4-.7 7-1 10 2Zm0 0c3-3 6-2.7 10-2v15c-3-.7-7-1-10 2"/><path d="m5.5 8 3 .5m-3 3.2 3 .5"/></symbol>
+    <symbol id="image" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="3.5"/><circle cx="8.5" cy="9" r="1.6"/><path d="m4 19 4.3-4.4a1.7 1.7 0 0 1 2.4 0l1.2 1.2 4.4-5a1.7 1.7 0 0 1 2.4 0l2.5 2.9"/></symbol>
+    <symbol id="flame" viewBox="0 0 26 28">
+      <path fill="#ff8030" d="M14 1c0 6 7 7 7 14q2-1 2-4c6 16-15 22-20 10-2-6 2-10 6-13q0 4 2 5C15 9 9 7 14 1Z"/>
+      <path fill="#ffc13d" d="M14 12q2 6 4 6c1-1 1-2 1-3 4 11-10 15-11 6-.5-3 2-4 3-5v3q4-3 3-7Z"/>
+    </symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6.5 9 5.5 5.5L17.5 9"/></symbol>
+  </svg>
+
+  <header>
+    <div class="container bar">
+      <a class="brand" href="#today" data-label="home"><img alt="" width="42" height="42" src="mark.svg"><span>Aqua<b>Eco</b></span></a>
+      <nav data-label="nav">
+        <a href="#today" id="homeLink" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#book"/></svg><span data-t="diary">Күнделік</span></a>
+        <a href="#stats" id="statsLink"><svg class="icon" aria-hidden="true"><use href="#bars"/></svg><span class="navLong" data-t="stats">Статистика</span><span class="navShort" data-t="statsShort">Есеп</span></a>
+        <a href="#awards" id="awardsLink"><svg class="icon" aria-hidden="true"><use href="#trophy"/></svg><span class="navLong" data-t="badges">Жетістіктер</span><span class="navShort" data-t="badgesShort">Белгілер</span></a>
+        <a href="#game" id="gameLink"><svg class="icon" aria-hidden="true"><use href="#controller"/></svg><span data-t="game">Ойын</span></a>
+      </nav>
+      <div class="tools">
+        <button id="wallet" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#present"/></svg><span id="balance">0</span><svg class="coin" aria-hidden="true"><use href="#token"/></svg></button>
+        <label class="langChoice" data-title="language">
+          <svg class="icon earth" aria-hidden="true"><use href="#globe"/></svg>
+          <span id="langCode">ҚАЗ</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+          <select id="language" data-label="language">
+            <option value="kk" lang="kk">Қазақша</option><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option>
+          </select>
+        </label>
+        <button id="reminder" class="round" data-label="reminder" data-title="reminder"><svg class="icon" aria-hidden="true"><use href="#bell"/></svg></button>
+        <button id="settings" class="round" data-label="settings" data-title="settings"><svg class="icon" aria-hidden="true"><use href="#gear"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <noscript>Су мөлшерін белгілеу үшін браузерде JavaScript мүмкіндігін қосыңыз.</noscript>
+    <p data-t="saveError" id="warning" role="alert" hidden>Браузер жазбаларды сақтай алмады. Бетті жапқанда жаңа жазбалар жоғалуы мүмкін.</p>
+    <div id="todayView">
+      <section class="diary" data-label="summary">
+        <div class="hero" data-scene="day">
+          <div class="landscape" aria-hidden="true">
+            <img src="day.webp" class="backdrop chosen" alt="" fetchpriority="high">
+            <img src="dusk.webp" class="backdrop" alt="" fetchpriority="low">
+            <img src="night.webp" class="backdrop" alt="" fetchpriority="low">
+            <img src="sakura.webp" class="backdrop" alt="" fetchpriority="low">
+            <img src="lagoon.webp" class="backdrop" alt="" fetchpriority="low">
+            <div class="lakePath">
+              <div id="boat">
+                <svg viewBox="0 0 160 164"><use href="#sailBoat"/></svg>
+              </div>
+            </div>
+          </div>
+          <button id="changeScene" data-label="sceneryTitle" data-title="sceneryTitle"><svg class="icon" aria-hidden="true"><use href="#image"/></svg><span data-t="scenery">Көрініс</span></button>
+          <div class="summary">
+            <div class="dateRow">
+              <label class="date"><svg class="icon" aria-hidden="true"><use href="#cal"/></svg><time id="todayDate"></time><svg class="icon" aria-hidden="true"><use href="#down"/></svg><input type="date" min="0001-03-01" id="diaryDate" data-label="selectDate"></label>
+              <button id="goToday" data-t="today" hidden>Бүгін</button>
+            </div>
+            <h1><span class="sr" data-t="intake">Ішкен су мөлшері </span><span class="reading" id="total">0</span><span class="unit" data-t="ml">мл</span>
+              <span class="slash">/</span><span class="sr" data-t="goal">Күндік мақсат </span><span class="goal" id="goal">2 000 мл</span>
+              <button class="round edit" id="editGoal" data-label="editGoal" data-title="editGoal"><svg class="icon" aria-hidden="true"><use href="#pencil"/></svg></button>
+            </h1>
+            <div class="progress">
+              <div class="track" role="progressbar" data-label="progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
+              <strong id="percent">0%</strong>
+            </div>
+            <div class="remaining" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#target"/></svg><span id="remaining"></span></div>
+          </div>
+        </div>
+        <div class="week" role="group" data-label="week" id="week"></div>
+      </section>
+
+      <div class="panels">
+        <section class="card quick">
+          <h2><svg class="icon"><use href="#droplet"/></svg><span data-t="addWater">Су қосу</span></h2>
+          <div class="choices">
+            <button data-dose="0"><svg class="drink"><use href="#smallglass"/></svg><span>+150 мл</span></button>
+            <button data-dose="1"><svg class="drink"><use href="#largeglass"/></svg><span>+250 мл</span></button>
+            <button data-dose="2"><svg class="drink"><use href="#bottle"/></svg><span>+500 мл</span></button>
+            <button id="custom"><svg class="drink plus" viewBox="0 0 72 72"><circle cx="36" cy="37" r="22" stroke-dasharray="3 5.65" stroke-width="2.6"/><path d="M36 28v18m-9-9h18" stroke-width="3"/></svg><span data-t="custom">Басқа</span></button>
+          </div>
+        </section>
+        <section class="card log">
+          <h2><svg class="icon"><use href="#log"/></svg><span id="logTitle">Бүгінгі жазбалар</span><span class="count" id="count" hidden></span></h2>
+          <div id="todayLog" class="list"></div>
+        </section>
+      </div>
+
+      <div class="homeExtras">
+        <a class="playBanner" href="#game">
+          <svg class="sprout" aria-hidden="true"><use href="#sprout"/></svg>
+          <div><h2><span data-t="gameName">Су жолы</span><span class="playPoints">+20<svg class="coin" aria-hidden="true"><use href="#token"/></svg></span></h2>
+            <p data-t="gameLine"></p>
+          </div>
+          <span class="playNow" data-t="play">Ойнау</span>
+        </a>
+      <aside class="tip" data-label="tip">
+        <svg class="bulb" aria-hidden="true"><use href="#lamp"/></svg>
+        <div><h2 data-t="tip">Күн кеңесі</h2><p id="tipText" aria-live="polite"></p></div>
+        <button id="nextTip" class="round" data-label="next" data-title="next"><svg class="icon"><use href="#refresh"/></svg></button>
+      </aside>
+      </div>
+    </div>
+
+    <div id="statsView" hidden></div>
+    <div id="awardsView" hidden></div>
+    <div id="gameView" hidden></div>
+  </main>
+
+  <dialog id="rewards" aria-labelledby="rewardTitle">
+    <div class="sectionHead">
+      <h2 id="rewardTitle"><svg class="icon" aria-hidden="true"><use href="#present"/></svg><span data-t="rewards"></span></h2>
+      <button type="button" class="round close" data-label="close"><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <div class="pointsPanel">
+      <div><svg class="coin" aria-hidden="true"><use href="#token"/></svg><b id="shopBalance"></b></div>
+      <p id="earnInfo"></p>
+    </div>
+    <p id="shopStatus" role="status"></p>
+    <div id="products"></div>
+    <div class="shopLinks">
+      <button type="button" id="shopGame"><svg class="icon"><use href="#controller"/></svg><span data-t="gameName"></span></button>
+      <button type="button" id="shopDiary"><svg class="icon"><use href="#book"/></svg><span data-t="diary"></span></button>
+    </div>
+  </dialog>
+  <dialog id="sceneDialog" aria-labelledby="sceneTitle">
+    <div class="sectionHead"><h2 id="sceneTitle" data-t="sceneryTitle">Көл көрінісі</h2>
+      <button type="button" class="round close" data-label="close"><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <div id="scenes">
+      <button data-theme="day"><img alt=""><span data-t="day">Күн сәулесі</span><svg class="icon"><use href="#done"/></svg></button>
+      <button data-theme="dusk"><img alt=""><span data-t="dusk">Күн батуы</span><svg class="icon"><use href="#done"/></svg></button>
+      <button data-theme="night"><img alt=""><span data-t="night">Түнгі шұғыла</span><svg class="icon"><use href="#done"/></svg></button>
+      <button data-theme="sakura" hidden><img alt=""><span data-t="sakura"></span><svg class="icon"><use href="#done"/></svg></button>
+      <button data-theme="lagoon" hidden><img alt=""><span data-t="lagoon"></span><svg class="icon"><use href="#done"/></svg></button>
+    </div>
+    <button type="button" id="sceneGifts"><svg class="icon"><use href="#present"/></svg><span data-t="rewards"></span></button>
+    <p data-t="sceneHint">Күндік мақсатқа жақындаған сайын желкенді қайық та арғы жағалауға жақындайды.</p>
+  </dialog>
+  <dialog aria-labelledby="dialogTitle" id="modal">
+    <form id="form" novalidate>
+      <div class="sectionHead">
+        <h2 id="dialogTitle"></h2>
+        <button type="button" class="round close" data-label="close"><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+      <label for="amount" id="inputLabel">Су мөлшері</label>
+      <div class="inputBox"><input type="text" inputmode="numeric" autocomplete="off" id="amount" aria-describedby="error" required><span data-t="ml">мл</span></div>
+      <div class="when" hidden>
+        <label><span data-t="entryDate">Күні</span><input type="date" id="entryDay" min="0001-03-01"></label>
+        <label><span data-t="time">Уақыты</span><input type="time" id="entryTime"></label>
+      </div>
+      <fieldset id="presets" hidden>
+        <legend data-t="quick">Жылдам қосу мөлшерлері (мл)</legend>
+        <div>
+          <input inputmode="numeric" data-label="small" autocomplete="off">
+          <input inputmode="numeric" data-label="large" autocomplete="off">
+          <input inputmode="numeric" data-label="bottle" autocomplete="off">
+        </div>
+        <p data-t="storage">Жазбалар осы браузерде сақталады.</p>
+      </fieldset>
+      <p role="alert" id="error" hidden></p>
+      <div class="actions">
+        <button type="button" class="secondary close" data-t="cancel">Бас тарту</button>
+        <button type="submit" class="primary" id="confirm">Сақтау</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="festive" aria-hidden="true"></div>
+  <div id="toast" hidden><span role="status" aria-live="polite"></span><button id="undo" data-t="undo">Болдырмау</button></div>
+</body>
+</html>

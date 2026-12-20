@@ -1,0 +1,190 @@
+/* Brand and language controls */
+.brand{gap:7px;font-size:1.65rem;font-weight:780;letter-spacing:-.052em}
+.brand b{font-weight:inherit;color:#059873}
+.brand img{height:41px;width:41px}
+nav{position:static;transform:none;gap:2px}
+nav a{padding:11px 13px;gap:7px}
+.navShort{display:none}
+.tools{gap:5px}
+.tools .round{width:39px}
+.coin{width:21px;height:21px;flex:none;display:block}
+#wallet,.langChoice,#sceneGifts,.playNow,.playPoints,.shopLinks,.giftAction,.pointsPanel,.pointsPanel>div,.playBanner,.shopLinks button{display:flex;align-items:center;justify-content:center}
+#wallet{gap:6px;border-radius:22px;min-height:38px;padding:6px 10px 6px 12px;background:#fff6db;color:#89460b;border:1px solid #ffe9aa;font-size:.97rem;font-weight:720;letter-spacing:-.035em;margin-right:6px}
+#wallet .icon{color:#c57515;width:18px;height:18px;margin-right:3px}
+.langChoice{position:relative;min-height:39px;gap:5px;font-weight:650;color:#3d5c79;border-radius:13px;padding:4px 7px;cursor:pointer;font-size:.91rem}
+.langChoice .icon{width:15px;height:15px;stroke-width:2.2}
+.langChoice .earth{width:19px;height:19px;stroke-width:1.7}
+.langChoice select{position:absolute;inset:0;width:100%;height:100%;opacity:0;appearance:none;cursor:pointer;font:inherit}
+.langChoice:focus-within{outline:3px solid #1985ed;outline-offset:1px}
+.hero[data-scene=sakura]{--shade:20,29,88}
+.hero[data-scene=lagoon]{--shade:2,47,66}
+#boat[data-design=mint] svg,.giftArt [data-design=mint]{filter:hue-rotate(125deg) saturate(1.24)}
+#sceneGifts{gap:8px;width:100%;margin:0 0 14px;border-radius:15px;background:#fff5da;color:#8f4b0f;font-weight:640;padding:13px}
+#sceneGifts .icon{color:#c16a11}
+#scenes{margin:17px 0 12px;gap:9px}
+#scenes img{height:54px}
+#sceneDialog{max-height:92dvh;overscroll-behavior:contain}
+#sceneDialog p{font-size:.92rem}
+.week button span{white-space:nowrap}
+:lang(ru) .choices #custom span{max-width:90%;white-space:normal;line-height:1.1}
+:lang(ru) .dateRow{flex-wrap:wrap}
+:lang(ru) .remaining{font-size:.97rem}
+.homeExtras{display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.playBanner{gap:16px;min-height:104px;justify-content:flex-start;background:linear-gradient(115deg,#dbf8f3,#edfbf4);border:1px solid #c7eee7;color:#07594d;border-radius:var(--cardRadius);padding:17px 22px}
+.sprout{width:65px;height:65px;flex:none}
+.playBanner h2{gap:10px;margin-bottom:4px;letter-spacing:-.025em;font-size:1.16rem}
+.playBanner p,.homeExtras .tip p{font-size:.95rem;line-height:1.43}
+.playBanner p{color:#306b62}
+.playNow{background:#057d68;color:#fff;font-size:.92rem;font-weight:640;border-radius:13px;padding:10px 16px;margin-left:auto}
+.playPoints{color:#99500b;background:#fff7db;border:1px solid #ffe5aa;font-size:.82rem;gap:3px;border-radius:18px;padding:2px 6px}
+.playPoints .coin{width:16px;height:16px}
+.homeExtras .tip{padding:17px 22px;gap:16px}
+.homeExtras .bulb{height:50px;width:50px}
+#rewards{width:min(690px,94vw);max-height:92dvh;overscroll-behavior:contain;scrollbar-width:thin}
+#rewards h2{font-size:1.38rem}
+#rewards h2 .icon{color:#0a82e2;width:25px;height:25px}
+.pointsPanel{margin:20px 0 14px;padding:18px 20px;justify-content:flex-start;gap:20px;background:radial-gradient(ellipse 160px 140px at 100% -42%,#ffffff24 65%,transparent 66%),radial-gradient(ellipse 390px 95px at 10% 155%,#18d9cd4d 72%,transparent 74%),linear-gradient(108deg,#103d76,#047c93);color:#fff;border-radius:17px}
+.pointsPanel>div{gap:9px;flex:none}
+.pointsPanel b{letter-spacing:-.04em;font-weight:680;font-size:1.33rem}
+.pointsPanel .coin{width:32px;height:32px}
+.pointsPanel p{border-left:1px solid #ffffff50;padding-left:20px;color:#f3fcff;line-height:1.4;font-size:.94rem}
+#shopStatus{font-size:.95rem;color:var(--muted);margin-bottom:14px}
+#products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.giftCard{display:flex;align-items:stretch;flex-direction:column;border-radius:17px;overflow:hidden;border:1px solid #deeaf3;padding:6px;background:#fff}
+.giftCard.current{background:#f1fffb;border-color:#5ad5b7}
+.giftCard[aria-disabled=true]{cursor:default;transform:none}
+.giftArt{border-radius:12px;display:grid;place-items:center;height:90px;overflow:hidden;background:linear-gradient(#bae4ff,#e7f9ff 66%,#77d6ef 67%,#0b9bda)}
+.giftArt svg{display:block;width:auto;height:82px}
+.giftArt img{display:block;width:100%;height:90px;object-fit:cover;object-position:80% 50%}
+.giftCard strong{font-size:.99rem;line-height:1.3;letter-spacing:-.026em;padding:10px 0;font-weight:660;margin:auto 0}
+.giftAction{min-height:36px;padding:7px 3px;border-radius:11px;gap:6px;letter-spacing:-.015em;font-size:.91rem;font-weight:650;color:#086bc8;background:#e9f5ff}
+.giftCard.current .giftAction{color:#00705c;background:#dbf8ef}
+.giftAction .icon,.giftAction .coin{width:17px;height:17px}
+.giftCard.locked .giftAction{color:#516881;background:#f2f6fb}
+.shopLinks{gap:12px;margin-top:20px}
+.shopLinks button{padding:12px 5px;color:#0873cc;background:#edf6ff;gap:8px;flex:1;border-radius:14px;font-weight:630}
+.shopLinks button:first-child{color:#fff;background:#087d70}
+@media(hover:hover){
+ #wallet:hover{background:#fff0c0;border-color:#ffd774}
+ .langChoice:hover{background:#edf6ff}
+ .playBanner:hover{border-color:#91d7c4}
+ .playBanner:hover .playNow,.shopLinks button:first-child:hover{background:#006758}
+ #sceneGifts:hover{background:#fff0bd}
+ .giftCard:not([aria-disabled]):hover{border-color:#8ac9ff;box-shadow:var(--shadow)}
+ .shopLinks button:hover{background:#deeeff}
+}
+@media(min-width:901px) and (max-height:825px){
+ .playBanner,.homeExtras .tip{padding-block:12px;min-height:93px}
+ .sprout{width:58px;height:58px}
+}
+@media(max-width:1090px){
+ nav a{padding-inline:10px;gap:5px;font-size:.93rem}
+ .tools{gap:1px}
+ .brand{font-size:1.48rem;gap:4px}
+ .brand img{width:36px;height:36px}
+ .tools .round{width:37px}
+ .playBanner,.homeExtras .tip{padding-inline:16px;gap:12px}
+ .playNow{padding:9px 12px}
+ #wallet{margin-right:1px}
+ .homeExtras{grid-template-columns:1fr 1.15fr}
+ .sprout{width:56px;height:56px}
+}
+@media(min-width:696px) and (max-width:980px){
+ nav a .icon{display:none}
+ nav a{padding:10px 9px}
+ .langChoice .earth{display:none}
+ .brand img{width:33px;height:33px}
+ .brand{font-size:1.4rem}
+ .tools{gap:0}
+ .tools .round{width:34px;height:40px}
+ #wallet{gap:3px;padding-inline:9px}
+ .week button span{font-size:0}
+ .week button span:before{content:attr(data-short);font-size:.91rem}
+ .playBanner .sprout{display:none}
+ .tip .bulb{display:none}
+}
+@media(max-width:849px) {
+ .navLong{display:none}
+ .navShort{display:inline}
+ .homeExtras{grid-template-columns:1fr 1fr}
+}
+@media(max-width:745px){
+ .homeExtras{grid-template-columns:1fr}
+}
+@media(max-width:695px){
+ nav{position:fixed;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+ nav a{padding:6px 0;font-size:.86rem;gap:3px}
+ .brand{font-size:1.34rem}
+ .brand img{width:31px;height:31px}
+ .tools{gap:3px}
+ .tools .round{width:36px}
+ .tools .round .icon{width:20px;height:20px}
+ .langChoice{padding-inline:5px;gap:2px;font-size:.86rem}
+ .langChoice .earth{margin-right:3px}
+ #wallet{gap:4px;padding:5px 8px;font-size:.92rem;min-height:34px}
+ #wallet .icon{width:17px;height:17px;margin-right:0}
+ #wallet .coin{width:18px;height:18px}
+ .playBanner,.homeExtras .tip{padding:16px 14px;gap:11px;min-height:90px}
+ .playBanner .sprout{width:48px;height:48px}
+ .homeExtras .tip .bulb{width:42px;height:42px}
+ .playBanner p,.homeExtras .tip p{font-size:.91rem}
+ .playBanner h2{gap:6px;font-size:1.05rem}
+ .playNow{font-size:.9rem;padding:9px 11px}
+ #rewards{padding:17px}
+ #rewards .round{width:38px;height:38px}
+ .pointsPanel{margin:15px 0 12px;gap:11px;padding:14px 13px}
+ .pointsPanel .coin{width:23px;height:23px}
+ .pointsPanel b{font-size:1.01rem}
+ .pointsPanel p{font-size:.86rem;padding-left:11px}
+ .pointsPanel>div{gap:6px}
+ #shopStatus{font-size:.89rem}
+ .giftArt,.giftArt img{height:75px}
+ .giftArt svg{height:70px}
+ .giftCard strong{font-size:.91rem}
+ .shopLinks button{font-size:.9rem;gap:5px}
+ .shopLinks{margin-top:15px;gap:9px}
+ .dateRow{max-width:calc(100% - 31px);flex-wrap:wrap;gap:5px}
+ .date{gap:5px}
+ .date .icon:last-of-type{display:none}
+ .remaining,:lang(ru) .remaining{font-size:.9rem}
+ :lang(ru) .choices #custom span{font-size:.86rem}
+}
+@media(max-width:520px){
+ #products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .giftCard strong{padding:8px 0}
+ .langChoice .earth{display:none}
+ .giftAction{font-size:.87rem;min-height:33px}
+}
+@media(max-width:395px){
+ .brand{gap:3px;font-size:1.24rem}
+ .brand img{height:28px;width:28px}
+ .tools{gap:2px}
+ .tools .round{width:33px}
+ .langChoice{font-size:.835rem}
+ .giftArt,.giftArt img{height:66px}
+ .giftArt svg{height:60px}
+ .playBanner .sprout{width:41px;height:41px}
+ .playBanner{padding-inline:12px}
+ .playPoints{font-size:.775rem}
+ .playPoints .coin{height:14px;width:14px}
+ #rewards{padding:15px}
+ .pointsPanel{align-items:flex-start;flex-direction:column;gap:5px;padding:11px 13px}
+ .pointsPanel p{border:0;padding:0}
+ #scenes button{padding-right:7px;gap:8px;font-size:.9rem}
+}
+@media(max-width:355px){
+ .brand{font-size:1.12rem;gap:3px}
+ .brand img{width:24px}
+ #wallet .coin{display:none}
+ #wallet{gap:5px;padding-inline:7px}
+ .tools .round{width:31px}
+ .tools .round .icon{height:18px;width:18px}
+ nav a{font-size:.81rem}
+ .playBanner .sprout{display:none}
+ .choices button{font-size:.805rem}
+ .remaining,:lang(ru) .remaining{font-size:.83rem}
+ .giftCard{padding:4px}
+ .giftCard strong{font-size:.865rem}
+ #rewards{padding:13px}
+ .date{font-size:.845rem}
+}
